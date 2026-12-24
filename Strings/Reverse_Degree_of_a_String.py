@@ -21,7 +21,7 @@ def reverseDegree(s):
 
     for i,ch in enumerate(s):
         # ord(a) = 97 which maps to 26, ord(b) = 98 which maps to 27, ...
-        # with this rule, we can that the index in reversed alphabet = -(ord(ch)) + 123
+        # with this rule, we can observe that the index in reversed alphabet = -(ord(current character)) + 123
         reverse_degree = reverse_degree + (i + 1) * (123 - ord(ch))
     
     return reverse_degree
