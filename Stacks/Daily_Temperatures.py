@@ -23,8 +23,8 @@ def dailyTemperatures(temperatures):
     # The stack stores indices of previously encountered days that have not yet encountered a warmer temperature.
     theStack = []
 
-    # The algorithm maintains the decreasing order because it first removes every 
-    # temperature smaller than the current temperature, and only then appends the current index.
+    # The algorithm maintains the non-increasing order of temperatures in the stack because it removes every
+    # temperature smaller than the current temperature before appending the current index.
     for i, temperature in enumerate(temperatures):
         # Check whether the current temperature is warmer than
         # the temperature at the index on top of the stack.
@@ -50,8 +50,17 @@ def dailyTemperatures(temperatures):
 temperatures = [73,74,75,71,69,72,76,73]
 print(dailyTemperatures(temperatures))  #Output: [1,1,4,2,1,1,0,0]
 
-temperatures2 = [30, 40, 50, 60]
+temperatures2 = [30,40,50,60]
 print(dailyTemperatures(temperatures2)) #Output: [1,1,1,0]
 
 temperatures3 = [30,60,90]
 print(dailyTemperatures(temperatures3)) #Output: [1,1,0]
+
+temperatures4 = [75, 75, 70]
+print(dailyTemperatures(temperatures4)) #Output: [0,0,0]
+
+temperatures5 = [75, 75, 76]
+print(dailyTemperatures(temperatures5)) #Output: [2,1,0]
+
+temperatures6 = [77, 77, 77]
+print(dailyTemperatures(temperatures6)) #Output: [0,0,0]

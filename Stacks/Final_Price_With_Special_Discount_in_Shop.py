@@ -20,14 +20,25 @@ def finalPrices(prices):
     :type prices: List[int]
     :rtype: List[int]
     """
-    indexStack = []
+    # The stack stores indices of previously encountered items that have not yet found their next cheaper or equal price.
+    index_stack = []
 
-    for p in range(len(prices)):
-        while (len(indexStack) > 0 and prices[p] <= prices[indexStack[-1]]):
-            prices[indexStack[-1]] -= prices[p]
-            indexStack.pop()
-        indexStack.append(p)
-    return prices
+    # The algorithm maintains strictly increasing prices in the stack because it processes
+    # every price greater than or equal to the current price, applies the discount, and pops its index
+    # before appending the current index.
+    for p, price in enumerate(prices):
+        # Check whether the current price is less than or equal to the price at the index on top of the stack.
+        # If it is, we have found the next available discount for that previous item.
+        # Continue popping because the current price might also be the next discount for other indices underneath the top.
+        while(len(index_stack) > 0 and price <= prices[index_stack[-1]]):
+            temp = index_stack.pop()
+            prices[temp] = prices[temp] - price
+
+        # Push the current item's index onto the stack because we have not yet found a future price that is cheaper
+        # than or equal to its original price.
+        index_stack.append(p)
+
+    return prices 
 
 print(finalPrices([8,4,6,2,3])) #[4,2,4,2,3]
 
