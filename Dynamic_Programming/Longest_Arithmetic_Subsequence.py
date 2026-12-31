@@ -23,7 +23,7 @@ def longestArithSeqLength(nums):
     for i in range(len(nums)):
         # Each dictionary stores arithmetic subsequences that END at that index.
         #
-        # Key: The common arithmetic difference between consecutive elements.
+        # Key: The arithmetic difference between elements
         # Value: The length of the longest arithmetic subsequence ending
         #        at this index with that particular difference.
         arithmetic_dp.append({})
