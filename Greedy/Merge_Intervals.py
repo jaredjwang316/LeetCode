@@ -15,6 +15,9 @@ def merge(intervals):
     :type intervals: List[List[int]]
     :rtype: List[List[int]]
     """
+
+    # We sort the intervals by their start point, so that overlapping intervals are next to each other, 
+    # allowing us to merge them by scanning from left to right.
     intervals.sort(key = lambda x: x[0])    
 
     mergedIntervals = [intervals[0]]
